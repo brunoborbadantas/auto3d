@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto3D — Impressão 3D em Curitiba</title>
+  <meta name="description" content="Serviço de impressão 3D, reparo de peça em Curitiba.">
+  <link rel="icon" href="icon.png" type="image/png">
+
+  <meta name="google-site-verification" content="lCNGUB_XX6-NNjrm5VWIU5Y0WWqDjCnJI58lLmd0Nds" />
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de navegação -->
+  <header>
+    <a href="#inicio" class="logo">
+      <img src="icon.png" alt="Auto3D">
+    </a>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#contato">Contato</a>
+      <a href="sobre.html">Sobre nós</a>
+    </nav>
+  </header>
+
+  <!-- Seção 1: Início -->
+  <section id="inicio">
+    <div class="inicio-texto">
+      <h1>MODELAGEM E IMPRESSÃO 3D EM CURITIBA</h1>
+      <h3>Peças sob medida com precisão técnica</h3>
+      <p>
+        Soluções sob medida para reparo de peças, protótipos e componentes mecânicos e muito mais!
+      </p>
+      <div class="botoes">
+        <a href="#contato" class="botao-laranja">Solicitar orçamento</a>
+        <a href="portfolio.html" class="botao-borda">Portfólio</a>
+      </div>
+      <a href="#servicos" class="botao-saibamais">Saiba mais ↓</a>
+    </div>
+
+    <div class="inicio-imagem">
+      <img src="impressora.jpeg" alt="Creality Hi imprimindo peça mecânica">
+    </div>
+  </section>
+
+  <!-- Seção 2: Serviços -->
+  <section id="servicos">
+    <h2>Serviços</h2>
+    <p class="subtitulo">Escolha o serviço ideal para a sua necessidade.</p>
+
+    <div class="cards-servico">
+      <div class="card-servico" onclick="selecionarServico('modelagem')">
+        <h3>1. Somente Modelagem 3D</h3>
+        <p>Desenvolvemos o modelo em 3D sob medida, pronto para impressão.</p>
+      </div>
+
+      <div class="card-servico" onclick="selecionarServico('impressao')">
+        <h3>2. Somente Impressão 3D</h3>
+        <p>Já tem o arquivo em 3D? Fazemos a impressão final da peça pronta para uso.</p>
+      </div>
+
+      <div class="card-servico" onclick="selecionarServico('completo')">
+        <h3>3. Projeto Completo</h3>
+        <p>Cuidamos de tudo: Criação do modelo 3D + impressão da peça pronta para uso.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 3: Contato -->
+  <section id="contato">
+    <div class="contato-container">
+      <!-- 1/3 da esquerda -->
+      <div class="contato-texto">
+        <h2>Contato e Orçamento</h2>
+        <p class="subtitulo">Envie os detalhes do que você precisa para receber uma avaliação.</p>
+
+        <div class="contato-info">
+          <p><strong>WhatsApp:</strong> (41) 98439-5380</p>
+          <p><strong>Instagram:</strong> @auto3dprints</p>
+          <p><strong>Localização:</strong> Rua João Bettega, 644 - Curitiba/PR</p>
+        </div>
+      </div>
+
+      <!-- 2/3 da direita -->
+      <div class="formulario">
+        <input type="text" id="nome" placeholder="Seu nome">
+
+        <select id="servico" onchange="mostrarAviso()">
+          <option value="">Qual serviço você precisa?</option>
+          <option value="modelagem">Somente Modelagem 3D</option>
+          <option value="impressao">Somente Impressão 3D (já tenho STL)</option>
+          <option value="completo">Projeto Completo (Modelagem + Impressão)</option>
+        </select>
+
+        <textarea id="descricao" rows="6" placeholder="Descreva a peça, dimensões ou uso..."></textarea>
+
+        <!-- Aviso que aparece quando selecionar "impressao" -->
+        <div id="aviso" class="aviso">
+          <strong>Já tem o arquivo 3D?</strong> Ao clicar em enviar, o WhatsApp abrirá com a mensagem pronta — basta anexar o seu arquivo (<strong>.stl, .step ou .3mf</strong>) direto na conversa.
+        </div>
+
+        <button type="button" class="botao-laranja" onclick="enviarWhatsApp()">Enviar pedido de orçamento</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    Auto3D — Modelagem e Impressão 3D em Curitiba
+  </footer>
+
+  <!-- Script para seleção automática dos cards, aviso de arquivo e envio pelo WhatsApp -->
+  <script>
+    function selecionarServico(opcao) {
+      const select = document.getElementById('servico');
+      select.value = opcao;
+      mostrarAviso();
+      document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function mostrarAviso() {
+      const select = document.getElementById('servico');
+      const aviso = document.getElementById('aviso');
+
+      if (select.value === 'impressao') {
+        aviso.classList.add('visivel');
+      } else {
+        aviso.classList.remove('visivel');
+      }
+    }
+
+    function enviarWhatsApp() {
+      const nome = document.getElementById('nome').value.trim();
+      const select = document.getElementById('servico');
+      const servicoValor = select.value;
+      const servicoTexto = select.options[select.selectedIndex].text;
+      const descricao = document.getElementById('descricao').value.trim();
+
+      if (!nome || !servicoValor) {
+        alert('Por favor, preencha seu nome e escolha o serviço desejado.');
+        return;
+      }
+
+      const numero = "5541984395380";
+
+      let mensagem = `Olá! Gostaria de solicitar um orçamento na Auto3D.\n\n`;
+      mensagem += `*Nome:* ${nome}\n`;
+      mensagem += `*Serviço:* ${servicoTexto}\n`;
+
+      if (descricao) {
+        mensagem += `*Descrição:* ${descricao}\n`;
+      }
+
+      if (servicoValor === 'impressao') {
+        mensagem += `\n*Atenção:* Anexe o seu arquivo 3D (.STL, .STEP ou .3MF) aqui nesta conversa para receber o orçamento.`;
+      }
+
+      const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+
+</body>
+</html>

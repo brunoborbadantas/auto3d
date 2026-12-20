@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio — Auto3D</title>
+  <link rel="icon" href="icon.png" type="image/png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra superior fixa */
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    nav a {
+      color: #222222;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff5a00;
+    }
+
+    /* Conteúdo principal */
+    main {
+      flex: 1;
+      padding: 50px 40px 70px;
+      max-width: 1300px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: #111111;
+    }
+
+    .subtitulo {
+      color: #555555;
+      max-width: 900px;
+      margin-bottom: 40px;
+    }
+
+    /* Grade com 3 colunas (3x3 = 9 projetos) */
+    .grid-portfolio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-portfolio {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid-portfolio {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .projeto {
+      background-color: #f9f9f9;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    .projeto:hover {
+      border-color: #ff5a00;
+      transform: translateY(-3px);
+    }
+
+    .foto-placeholder {
+      background-color: #eaeaea;
+      height: 180px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #777777;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .projeto h3 {
+      margin-bottom: 6px;
+      font-size: 18px;
+      color: #111111;
+    }
+
+    .projeto p {
+      color: #555555;
+      font-size: 14px;
+    }
+
+    /* Botão final */
+    .chamada-orcamento {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      background-color: #ff5a00;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      border: 2px solid #ff5a00;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .btn:hover {
+      background-color: #e04f00;
+      border-color: #e04f00;
+      transform: scale(1.04);
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: #ebebeb;
+      text-align: center;
+      padding: 20px;
+      color: #9a9a9a;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de navegação -->
+  <header>
+    <a href="index.html" class="logo">
+      <img src="icon.png" alt="Auto3D">
+    </a>
+    <nav>
+      <a href="index.html#inicio">Início</a>
+      <a href="index.html#servicos">Serviços</a>
+      <a href="index.html#contato">Contato</a>
+      <a href="sobre.html">Sobre nós</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Portfólio</h1>
+    <p class="subtitulo">Alguns exemplos de peças técnicas, suportes, protótipos e reparos funcionais fabricados pela Auto3D.</p>
+
+    <div class="grid-portfolio">
+      <div class="projeto">
+        <div class="foto-placeholder">Foto do Projeto 1</div>
+        <h3>Reparo de engrenagem</h3>
+        <p>Material: PETG • Peça de reposição funcional.</p>
+      </div>
+
+      <div class="projeto">
+        <div class="foto-placeholder">Foto do Projeto 2</div>
+        <h3>Suporte mecânico</h3>
+        <p>Material: PLA • Protótipo dimensional para montagem.</p>
+      </div>
+
+      <div class="projeto">
+        <div class="foto-placeholder">Foto do Projeto 3</div>
+        <h3>Case para eletrônica</h3>
+        <p>Material: PETG • Gabinete fechado sob medida.</p>
+      </div>
+
+      <div class="projeto">
+        <div class="foto-placeholder">Foto do Projeto 4</div>
+        <h3>Rosca sem fim / helicoidal</h3>
+        <p>Material: PETG • Projeto mecânico de dosagem sob medida.</p>
+      </div>
+
+      <div class="projeto">
+        <div class="foto-placeholder">Foto do Projeto 5</div>
+        <h3>Calota automotiva</h3>
+        <p>Material: PETG • Peça de reposição com encaixe sob medida.</p>
+      </div>
+
+      <div class="projeto">
+        <div class="foto-placeholder">Foto do Projeto 6</div>
+        <h3>Chaveiro clicker mecânico</h3>
+        <p>Material: PLA • Encaixe funcional com switch tátil.</p>
+      </div>
+
+      <div class="projeto">
+        <div class="foto-placeholder">Foto do Projeto 7</div>
+        <h3>Suporte para sensor</h3>
+        <p>Material: PETG • Fixação para montagem em bancada.</p>
+      </div>
+
+      <div class="projeto">
+        <div class="foto-placeholder">Foto do Projeto 8</div>
+        <h3>Trava de reposição</h3>
+        <p>Material: PETG • Reprodução em CAD de peça quebrada.</p>
+      </div>
+
+      <div class="projeto">
+        <div class="foto-placeholder">Foto do Projeto 9</div>
+        <h3>Adaptador / bocal</h3>
+        <p>Material: PLA • Conexão sob medida para tubulação.</p>
+      </div>
+    </div>
+
+    <div class="chamada-orcamento">
+      <a href="index.html#contato" class="btn">Solicitar orçamento do meu projeto</a>
+    </div>
+  </main>
+
+  <footer>
+    Auto3D — Modelagem e Impressão 3D em Curitiba
+  </footer>
+
+</body>
+</html>

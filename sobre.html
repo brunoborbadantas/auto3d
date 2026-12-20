@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre nós — Auto3D</title>
+  <link rel="icon" href="icon.png" type="image/png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra superior fixa */
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    nav a {
+      color: #222222;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a.ativo {
+      color: #ff5a00;
+    }
+
+    /* Seções internas */
+    main {
+      flex: 1;
+    }
+
+    .secao {
+      padding: 60px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Bloco inicial com imagem grande na direita */
+    .apresentacao {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding-top: 30px;
+      padding-bottom: 30px;
+    }
+
+    .apresentacao-texto {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .apresentacao-imagem {
+      flex: 1.2;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .apresentacao-imagem img {
+      width: 100%;
+      max-width: 450px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .fundo-cinza {
+      background-color: #f5f5f5;
+      width: 100%;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      color: #ff5a00;
+      font-weight: bold;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 40px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: #111111;
+      max-width: 750px;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+      color: #111111;
+    }
+
+    .texto-intro {
+      color: #555555;
+      font-size: 17px;
+      max-width: 750px;
+      margin-bottom: 16px;
+    }
+
+    /* Faixa de pilares (3 colunas) */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3, .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .apresentacao {
+        flex-direction: column;
+        padding: 36px 20px;
+        gap: 24px;
+      }
+
+      .apresentacao-imagem {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .apresentacao-imagem img {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 26px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      border-color: #ff5a00;
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      color: #111111;
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 span {
+      color: #ff5a00;
+    }
+
+    .card p {
+      color: #555555;
+      font-size: 15px;
+    }
+
+    /* Passos numerados do processo */
+    .passo {
+      background-color: #f9f9f9;
+      border: 1px solid #e5e5e5;
+      border-top: 3px solid #ff5a00;
+      border-radius: 6px;
+      padding: 22px;
+    }
+
+    .numero-passo {
+      font-size: 13px;
+      font-weight: bold;
+      color: #ff5a00;
+      margin-bottom: 8px;
+    }
+
+    .passo h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      color: #111111;
+    }
+
+    .passo p {
+      font-size: 14px;
+      color: #555555;
+    }
+
+    /* Bloco de tecnologia / estrutura */
+    .bloco-estrutura {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .estrutura-texto {
+      flex: 1.4;
+      min-width: 280px;
+    }
+
+    .estrutura-lista {
+      flex: 1;
+      min-width: 260px;
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .estrutura-lista p {
+      padding: 10px 0;
+      border-bottom: 1px solid #eeeeee;
+      font-size: 15px;
+      color: #333333;
+    }
+
+    .estrutura-lista p:last-child {
+      border-bottom: none;
+    }
+
+    /* Chamada final */
+    .cta-final {
+      text-align: center;
+      padding: 60px 40px;
+    }
+
+    .cta-final p {
+      color: #555555;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      background-color: #ff5a00;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      border: 2px solid #ff5a00;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .btn:hover {
+      background-color: #e04f00;
+      border-color: #e04f00;
+      transform: scale(1.04);
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: #ebebeb;
+      text-align: center;
+      padding: 20px;
+      color: #9a9a9a;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de navegação -->
+  <header>
+    <a href="index.html" class="logo">
+      <img src="icon.png" alt="Auto3D">
+    </a>
+    <nav>
+      <a href="index.html#inicio">Início</a>
+      <a href="index.html#servicos">Serviços</a>
+      <a href="index.html#contato">Contato</a>
+      <a href="sobre.html" class="ativo">Sobre nós</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Bloco 1: Apresentação -->
+    <div class="secao apresentacao">
+      <div class="apresentacao-texto">
+        <span class="etiqueta">Sobre a Auto3D</span>
+        <h1>Engenharia prática para transformar ideias e reparos em peças reais.</h1>
+        <p class="texto-intro">
+          A Auto3D nasceu em Curitiba com um objetivo direto: oferecer serviços de modelagem e impressão 3D com foco em funcionalidade, precisão dimensional e resistência mecânica.
+        </p>
+      </div>
+
+      <div class="apresentacao-imagem">
+        <img src="sobre1.png" alt="Peças técnicas impressas em 3D pela Auto3D">
+      </div>
+    </div>
+
+    <!-- Bloco 2: Pilares -->
+    <div class="fundo-cinza">
+      <div class="secao">
+        <span class="etiqueta">Nossos pilares</span>
+        <h2>Por que escolher a Auto3D?</h2>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3><span>01.</span> Foco em peça funcional</h3>
+            <p>Cada projeto é pensado para aguentar o uso real, considerando orientação de camadas, preenchimento e folgas de encaixe.</p>
+          </div>
+
+          <div class="card">
+            <h3><span>02.</span> Projeto do zero ao físico</h3>
+            <p>Da medição de uma peça quebrada até o modelo 3D, você resolve tudo em um só lugar.</p>
+          </div>
+
+          <div class="card">
+            <h3><span>03.</span> Transparência técnica</h3>
+            <p>Avaliamos se a impressão 3D realmente faz sentido para o seu caso e indicamos todas as especificações antes da produção.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloco 3: Processo em 4 etapas -->
+    <div class="secao">
+      <span class="etiqueta">Como trabalhamos</span>
+      <h2>Do primeiro contato até a peça pronta</h2>
+
+      <div class="grid-4">
+        <div class="passo">
+          <div class="numero-passo">PASSO 1</div>
+          <h3>Briefing</h3>
+          <p>Você envia a ideia, medidas ou o arquivo STL pronto explicando onde a peça será usada.</p>
+        </div>
+
+        <div class="passo">
+          <div class="numero-passo">PASSO 2</div>
+          <h3>Análise e orçamento</h3>
+          <p>Definimos o material adequado, estimativa de tempo de impressão e valor final sem surpresas.</p>
+        </div>
+
+        <div class="passo">
+          <div class="numero-passo">PASSO 3</div>
+          <h3>Modelagem / Fatiamento</h3>
+          <p>Ajustamos ou criamos o modelo no SolidWorks (software de modelagem 3D) e configuramos os parâmetros ideais no fatiador.</p>
+        </div>
+
+        <div class="passo">
+          <div class="numero-passo">PASSO 4</div>
+          <h3>Produção e entrega</h3>
+          <p>Impressão com acabamento limpo, conferência de medidas e liberação para retirada ou envio.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloco 4: Estrutura e Ferramentas -->
+    <div class="fundo-cinza">
+      <div class="secao">
+        <span class="etiqueta">Estrutura técnica</span>
+        <div class="bloco-estrutura">
+          <div class="estrutura-texto">
+            <h2>Ferramentas de engenharia e fabricação</h2>
+            <p class="texto-intro">
+              Utilizamos fluxo de trabalho técnico desde o desenho paramétrico até o controle de fatiamento e impressão, garantindo repetibilidade e bom encaixe nas peças produzidas.
+            </p>
+          </div>
+
+          <div class="estrutura-lista">
+            <p><strong>CAD 3D:</strong> SolidWorks</p>
+            <p><strong>Fatiamento:</strong> Orca Slicer</p>
+            <p><strong>Impressora:</strong> Creality Hi</p>
+            <p><strong>Materiais:</strong> PLA, PETG e ABS</p>
+            <p><strong>Atendimento:</strong> Curitiba — PR</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloco 5: Chamada final -->
+    <div class="cta-final">
+      <h2>Tem um projeto ou peça para reparar?</h2>
+      <p>Fale direto com a Auto3D, envie sua ideia ou arquivo STL e receba uma avaliação rápida.</p>
+      <a href="index.html#contato" class="btn">Solicitar orçamento</a>
+    </div>
+  </main>
+
+  <footer>
+    Auto3D — Modelagem e Impressão 3D em Curitiba
+  </footer>
+
+</body>
+</html>
