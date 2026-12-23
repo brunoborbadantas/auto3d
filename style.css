@@ -249,12 +249,108 @@ nav a:hover {
   font-size: 15px;
 }
 
+/* ==========================================================================
+   SEÇÃO AVALIAÇÕES (Depoimentos)
+   ========================================================================== */
+#avaliacoes {
+  background-color: #ffffff;
+  padding-top: 60px;
+  padding-bottom: 60px;
+  min-height: auto;
+}
+
+.avaliacoes-topo {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.avaliacoes-topo .etiqueta {
+  display: inline-block;
+  color: #ff5a00;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.avaliacoes-topo .subtitulo {
+  margin: 0 auto; /* Centraliza o subtítulo */
+}
+
+.cards-avaliacoes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 colunas iguais no desktop */
+  gap: 20px;
+}
+
+.card-avaliacao {
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Empurra o nome do cliente para o rodapé do card */
+  transition: 0.3s;
+}
+
+.card-avaliacao:hover {
+  border-color: #ff5a00;
+  transform: translateY(-4px);
+}
+
+.estrelas {
+  color: #ff5a00;
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.texto-avaliacao {
+  color: #333333;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.cliente {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #ffebe0; /* Laranja bem clarinho */
+  color: #ff5a00;
+  font-weight: bold;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* Impede o círculo de amassar */
+}
+
+.cliente-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.cliente-info strong {
+  color: #111111;
+  font-size: 14px;
+}
 
 /* ==========================================================================
    6. SEÇÃO CONTATO E FORMULÁRIO
    ========================================================================== */
 #contato {
-  background-color: #ffffff;
+  background-color: #f5f5f5;
   min-height: auto;
   padding-top: 60px;
   padding-bottom: 70px;
@@ -337,7 +433,7 @@ input:focus, select:focus, textarea:focus {
    7. FOOTER (Rodapé)
    ========================================================================== */
 footer {
-  background-color: #ebebeb;
+  background-color: #ffffff;
   text-align: center;
   padding: 20px;
   color: #9a9a9a;
@@ -348,7 +444,14 @@ footer {
 /* ==========================================================================
    8. RESPONSIVIDADE (Celular — telas até 768px)
    ========================================================================== */
-@media (max-width: 768px) {
+
+   @media (max-width: 1100px) {
+    .cards-avaliacoes {
+    grid-template-columns: repeat(2, 1fr);
+     }
+  }
+
+   @media (max-width: 768px) {
   header {
     flex-direction: column;
     padding: 12px 16px;
@@ -440,4 +543,9 @@ footer {
     padding: 40px 20px;
     scroll-margin-top: 95px;
   }
+ 
+ .cards-avaliacoes {
+    grid-template-columns: 1fr;
+  }
+
 }
